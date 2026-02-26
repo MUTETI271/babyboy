@@ -1,0 +1,204 @@
+:root {
+    --primary-blue: #4da6ff;
+    --dark-blue: #004080;
+    --light-blue: #e6f2ff;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f0f8ff 0%, #dbeeff 100%);
+    overflow: hidden; /* Prevent scrolling during animations */
+}
+
+/* --- Loading Screen --- */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #87CEEB;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    transition: opacity 1s ease;
+}
+
+.loading-text {
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    z-index: 1001;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+/* --- Heart Interaction Section --- */
+#interaction-container {
+    display: none; /* Hidden initially */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    z-index: 500;
+    transition: opacity 0.5s;
+}
+
+.beating-heart {
+    font-size: 5rem;
+    cursor: pointer;
+    position: relative;
+    animation: heartbeat 1.2s infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    filter: drop-shadow(0 0 15px rgba(77, 166, 255, 0.6));
+}
+
+.beating-heart:hover {
+    transform: scale(1.1);
+}
+
+.heart-text {
+    font-size: 1.2rem;
+    color: var(--dark-blue);
+    font-weight: bold;
+    margin-top: 15px;
+    opacity: 0.8;
+    animation: pulse-text 1.2s infinite;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    14% { transform: scale(1.15); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.15); }
+    70% { transform: scale(1); }
+}
+
+@keyframes pulse-text {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 0.4; }
+}
+
+/* --- Main Card Section --- */
+#card-container {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 1s ease;
+    overflow-y: auto; /* Allow scrolling inside card if content is long */
+}
+
+.card {
+    background: white;
+    width: 90%;
+    max-width: 500px; /* Slightly narrower since no images */
+    min-height: 60vh;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    transform: translateY(100px);
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card.visible {
+    transform: translateY(0);
+}
+
+.card h1 {
+    color: var(--dark-blue);
+    margin-bottom: 20px;
+}
+
+/* Photo grid styles removed as images are gone */
+
+.welcome-text {
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+    flex-grow: 1;
+}
+
+.signature-section {
+    margin-top: auto;
+    border-top: 2px dashed var(--primary-blue);
+    padding-top: 20px;
+    width: 100%;
+}
+
+.signature-input {
+    border: none;
+    border-bottom: 2px solid #ccc;
+    width: 80%;
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--dark-blue);
+    outline: none;
+    font-family: 'cursive', sans-serif;
+    background: transparent;
+    padding: 5px;
+}
+
+.signature-input:focus {
+    border-bottom-color: var(--primary-blue);
+}
+
+/* --- Background Decorations (Balloons & Flowers) --- */
+.decoration {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes pop {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes rain {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Helper for loading screen animations */
+.loading-balloon {
+    position: absolute;
+    font-size: 3rem;
+    animation: pop 0.5s ease-out forwards;
+}
+
+.loading-flower {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: rain 3s linear infinite;
+}
